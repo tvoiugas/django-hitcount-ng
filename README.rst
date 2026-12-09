@@ -1,23 +1,29 @@
-django-hitcount
-===============
+django-hitcount-ng
+==================
 
-.. image:: https://github.com/thornomad/django-hitcount/actions/workflows/ci.yml/badge.svg
-    :target: https://github.com/thornomad/django-hitcount/actions/workflows/ci.yml
-.. image:: https://img.shields.io/pypi/v/django-hitcount.svg
-    :target: https://pypi.org/project/django-hitcount/
-.. image:: https://img.shields.io/pypi/pyversions/django-hitcount.svg
-    :target: https://pypi.org/project/django-hitcount/
+.. image:: https://github.com/tvoiugas/django-hitcount-ng/actions/workflows/ci.yml/badge.svg
+    :target: https://github.com/tvoiugas/django-hitcount-ng/actions/workflows/ci.yml
 
-Basic app that allows you to track the number of hits/views for a particular object.
+Maintained fork of `django-hitcount <https://github.com/thornomad/django-hitcount>`_
+(no release since 1.3.5, January 2022), revived for Django 5.2–6.1 and Python 3.10–3.14.
 
-Supports Django 5.2 (LTS), 6.0 and 6.1 on Python 3.10+.
+What's new in 2.0.0
+-------------------
+- UUID and string primary keys (backward-compatible migration)
+- CSP nonce support for Django 6; no jQuery required
+- 8 long-standing bugs fixed, including X-Forwarded-For IP parsing
+- 95 tests, 99% coverage; CI across the Django/Python matrix, SQLite and PostgreSQL
 
-Quick start
------------
+Install
+-------
+Not on PyPI yet. Install from GitHub:
 
 .. code-block:: bash
 
-    pip install django-hitcount
+    pip install git+https://github.com/tvoiugas/django-hitcount-ng.git
+
+Quick start
+-----------
 
 .. code-block:: python
 
@@ -45,24 +51,18 @@ Then count and display hits in a template, no JavaScript library required:
     {% get_hit_count for post %} views
     {% insert_hit_count_js for post %}
 
-Documentation:
---------------
+How this was built
+------------------
+Developed agentically with Claude Code: I set the scope and plan, the agent
+implemented each step, and I reviewed every change and ran the full test suite,
+including real-browser tests, before committing.
 
-`<https://django-hitcount.readthedocs.io>`_
+Documentation
+-------------
+Upstream docs still apply for basic usage: `<https://django-hitcount.readthedocs.io>`_
+(they don't cover the 2.0.0 changes yet).
 
-Source Code:
-------------
-
-`<https://github.com/thornomad/django-hitcount>`_
-
-Issues
-------
-
-Use the GitHub `issue tracker`_ for django-hitcount to submit bugs, issues, and feature requests.
-
-Changelog
----------
-
-`<https://django-hitcount.readthedocs.io/en/latest/changelog.html>`_
-
-.. _issue tracker: https://github.com/thornomad/django-hitcount/issues
+Source code and issues
+----------------------
+`<https://github.com/tvoiugas/django-hitcount-ng>`_. Please report bugs in this fork's
+`issue tracker <https://github.com/tvoiugas/django-hitcount-ng/issues>`_, not upstream.
